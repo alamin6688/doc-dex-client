@@ -1,3 +1,4 @@
+import { DashboardLoadError } from "@/components/shared/DashboardLoadError";
 import { AppointmentBarChart } from "@/components/shared/AppointmentBarChart";
 import { AppointmentPieChart } from "@/components/shared/AppointmentPieChart";
 import { DashboardSkeleton } from "@/components/shared/DashboardSkeleton";
@@ -9,6 +10,10 @@ import { Suspense } from "react";
 async function AdminDashboardContent() {
   const result = await getDashboardMetaData();
 
+
+  if (!result?.success || !result?.data) {
+    return <DashboardLoadError message={result?.message} />;
+  }
 
   const data: IAdminDashboardMeta = result.data;
 

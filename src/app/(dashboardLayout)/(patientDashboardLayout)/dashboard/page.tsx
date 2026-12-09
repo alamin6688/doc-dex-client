@@ -1,3 +1,4 @@
+import { DashboardLoadError } from "@/components/shared/DashboardLoadError";
 import { AppointmentPieChart } from "@/components/shared/AppointmentPieChart";
 import { DashboardSkeleton } from "@/components/shared/DashboardSkeleton";
 import { StatsCard } from "@/components/shared/StatCard";
@@ -11,6 +12,10 @@ export const dynamic = "force-dynamic";
 async function PatientDashboardContent() {
   // CRITICAL: Server-side role verification before rendering
   const result = await getDashboardMetaData();
+
+  if (!result?.success || !result?.data) {
+    return <DashboardLoadError message={result?.message} />;
+  }
 
   const data: IPatientDashboardMeta = result.data;
 

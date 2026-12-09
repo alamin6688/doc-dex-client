@@ -1,3 +1,4 @@
+import { DashboardLoadError } from "@/components/shared/DashboardLoadError";
 import { AppointmentPieChart } from "@/components/shared/AppointmentPieChart";
 import { DashboardSkeleton } from "@/components/shared/DashboardSkeleton";
 import { StatsCard } from "@/components/shared/StatCard";
@@ -6,6 +7,10 @@ import { IDoctorDashboardMeta } from "@/types/meta.interface";
 import { Suspense } from "react";
 async function DoctorDashboardContent() {
   const result = await getDashboardMetaData();
+
+  if (!result?.success || !result?.data) {
+    return <DashboardLoadError message={result?.message} />;
+  }
 
   const data: IDoctorDashboardMeta = result.data;
   // Safe access with fallback for revenue data
